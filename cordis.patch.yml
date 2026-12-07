@@ -1,0 +1,23 @@
+- insert:
+    - id: modou-panel
+      name: '@local/modou-panel'
+
+    # ---------------------------------------------------------------------
+    # 可选：让 Agent 直接读写墨斗的批注（自动陪读写回、按批注追问都靠它）。
+    # 用法：
+    #   1. 在墨斗网页「个人中心 → Agent 接入」新建一把读写密钥，复制 md_ 开头那串；
+    #   2. 取消下面四行的注释，把 PASTE_YOUR_KEY_HERE 换成这串密钥；
+    #   3. 如果你的墨斗不是跑在本机 3000 端口，同时改 url；
+    #   4. 重启 DSH，Agent 会多出 mcp__modou__add_comment / list_comments /
+    #      get_chapter_paragraphs / get_novel_characters 等工具。
+    # 不配置也能用：面板照样能浏览、能写批注，只是 Agent 写不回批注。
+    # ---------------------------------------------------------------------
+    # - id: modou-mcp
+    #   name: '@deepseek-ai/dsh-mcp-client'
+    #   config:
+    #     serverName: modou
+    #     transport: streamable-http
+    #     url: http://127.0.0.1:3000/api/mcp
+    #     headers:
+    #       Authorization: "Bearer PASTE_YOUR_KEY_HERE"
+    #     failOnStartupError: false
