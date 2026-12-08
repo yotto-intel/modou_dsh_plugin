@@ -17,9 +17,9 @@ window.__ModuleLoader__.load({
     const TAB_ID = '@local/modou-panel'
     const KIND = 'modou'
     /** 插件版本号：每次发版同步修改 package.json 与这里 */
-    const PLUGIN_VERSION = '0.0.1'
+    const PLUGIN_VERSION = '0.0.2'
 
-    console.log('[modou] client build v' + PLUGIN_VERSION + ' 2026-12-05T16:30+08:00')
+    console.log('[modou] client build v' + PLUGIN_VERSION + ' 2026-12-08T08:20+08:00')
 
     const K = {
       config: 'modou-panel:config:v1',
@@ -59,6 +59,15 @@ window.__ModuleLoader__.load({
       '.md-error{display:block;margin:0 0 10px;padding:7px 10px;border-radius:10px;font-size:12px;background:rgba(224,49,49,.10);border:1px solid rgba(224,49,49,.28);color:#d33}',
       'body[data-ds-dark-theme] .md-error{color:#ff8787}',
       '.md-empty{color:var(--md-muted);text-align:center;padding:40px 12px;font-size:12.5px}',
+      '.md-welcome{padding:26px 20px;display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0;overflow:auto}',
+      '.md-welcome-badge{align-self:flex-start;padding:2px 9px;border-radius:999px;font-size:10.5px;color:var(--md-accent);background:rgba(102,126,234,.1);border:1px solid rgba(102,126,234,.22)}',
+      '.md-welcome-title{font-size:19px;font-weight:750;letter-spacing:.2px}',
+      '.md-welcome-sub{font-size:12.5px;color:var(--md-muted)}',
+      '.md-welcome-steps{margin:8px 0 14px;padding-left:19px;display:flex;flex-direction:column;gap:14px}',
+      '.md-welcome-steps li{padding-left:2px}',
+      '.md-welcome-steps li::marker{color:var(--md-accent);font-weight:700}',
+      '.md-welcome-step-title{font-size:13.5px;font-weight:700;line-height:1.6}',
+      '.md-welcome-step-desc{margin-top:3px;font-size:12.5px;line-height:1.8;color:var(--md-muted)}',
       '.md-shelf{padding:16px 12px 26px;flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column}',
       '.md-shelf-head{display:flex;align-items:center;gap:8px;margin:0 0 14px}',
       '.md-shelf-head h2{font-size:16px;font-weight:750;margin:0;letter-spacing:.3px}',
@@ -232,6 +241,8 @@ window.__ModuleLoader__.load({
       '.md-field{display:flex;flex-direction:column;gap:5px}',
       '.md-field-label{font-size:11px;color:var(--md-muted)}',
       '.md-field-hint{font-size:10.5px;color:var(--md-muted);line-height:1.6}',
+      '.md-field-row{display:flex;align-items:center;gap:6px}',
+      '.md-field-row input{flex:1;min-width:0}',
       '.md-link{color:var(--md-accent);text-decoration:none}',
       '.md-link:hover{text-decoration:underline}',
       '.md-conn{display:flex;align-items:center;gap:9px;margin-top:2px}',
@@ -647,7 +658,7 @@ window.__ModuleLoader__.load({
 
     const TIP_STORE = 'modou-panel:tips:v1'
     /** 线上 MCP 地址：新装用户不用手填，本地开发再手动改 */
-    const DEFAULT_MCP_BASE = 'https://www.墨斗.cn/api/mcp'
+    const DEFAULT_MCP_BASE = 'https://xn--2osw41a.cn/api/mcp'
     /** 本次页面生命周期内已发过开场的「会话+章节」；不读 localStorage，避免被历史脏标记挡住 */
     const sentTips = new Set()
 
@@ -887,16 +898,25 @@ window.__ModuleLoader__.load({
           { className: 'md-group' },
           h('div', { className: 'md-group-title' }, '连接墨斗'),
           h(
-            'label',
+            'div',
             { className: 'md-field' },
             h('span', { className: 'md-field-label' }, 'MCP 地址'),
-            h('input', {
-              type: 'text',
-              value: base,
-              placeholder: DEFAULT_MCP_BASE,
-              onChange: (event) => setBase(event.target.value)
-            }),
-            h('div', { className: 'md-field-hint' }, '一般不用改；本地开发才换成 http://127.0.0.1:3000/api/mcp')
+            h(
+              'div',
+              { className: 'md-field-row' },
+              h('input', {
+                type: 'text',
+                value: base,
+                placeholder: DEFAULT_MCP_BASE,
+                onChange: (event) => setBase(event.target.value)
+              }),
+              h('button', { className: 'md-btn md-btn-xs', onClick: () => setBase(DEFAULT_MCP_BASE) }, '填入')
+            ),
+            h(
+              'div',
+              { className: 'md-field-hint' },
+              '一般不用改，默认是：' + DEFAULT_MCP_BASE + '。点「填入」，这个地址就会填进输入框。'
+            )
           ),
           h(
             'label',
@@ -917,11 +937,11 @@ window.__ModuleLoader__.load({
               'a',
               {
                 className: 'md-link',
-                href: 'https://www.墨斗.cn/user/agent',
+                href: 'https://xn--2osw41a.cn/#/dsh-plugin',
                 target: '_blank',
                 rel: 'noreferrer noopener'
               },
-              '去墨斗个人中心创建一个'
+              '去墨斗 DSH 页面创建一个'
             ),
             '（免费账号只能建只读密钥）'
           ),
@@ -1066,7 +1086,7 @@ window.__ModuleLoader__.load({
     function makePanel(ctx) {
       return function Panel() {
         const [config, setConfig] = useState(readConfig)
-        const [editing, setEditing] = useState(() => !readConfig())
+        const [editing, setEditing] = useState(false)
         const [busy, setBusy] = useState(false)
         const [error, setError] = useState('')
         const [notice, setNotice] = useState('')
@@ -2075,11 +2095,11 @@ window.__ModuleLoader__.load({
                 'a',
                 {
                   className: 'md-intro-link',
-                  href: 'https://www.墨斗.cn',
+                  href: 'https://xn--2osw41a.cn',
                   target: '_blank',
                   rel: 'noreferrer noopener'
                 },
-                '去逛逛：www.墨斗.cn'
+                '去逛逛：墨斗.cn'
               )
             ),
             h('div', { className: 'md-version' }, '当前插件版本：' + PLUGIN_VERSION)
@@ -2315,7 +2335,7 @@ window.__ModuleLoader__.load({
               h(
                 'div',
                 { className: 'md-write-tip-body' },
-                '只读密钥只能看书。去墨斗个人中心创建一把「读写」密钥（会员专享），再回插件设置里替换，就能让 Agent 帮你改稿、保存回墨斗。'
+                '只读密钥只能看书。去墨斗 DSH 页面创建一把「读写」密钥（会员专享），再回插件设置里替换，就能让 Agent 帮你改稿、保存回墨斗。'
               ),
               h(
                 'div',
@@ -2324,7 +2344,7 @@ window.__ModuleLoader__.load({
                   'a',
                   {
                     className: 'md-btn md-btn-primary md-btn-xs',
-                    href: 'https://www.墨斗.cn/user/agent',
+                    href: 'https://xn--2osw41a.cn/#/dsh-plugin',
                     target: '_blank',
                     rel: 'noreferrer noopener'
                   },
@@ -2594,8 +2614,58 @@ window.__ModuleLoader__.load({
           )
         }
 
+        function renderWelcome() {
+          return h(
+            'div',
+            { className: 'md-welcome' },
+            h('div', { className: 'md-welcome-badge' }, '第一次使用'),
+            h('div', { className: 'md-welcome-title' }, '欢迎使用墨斗'),
+            h('div', { className: 'md-welcome-sub' }, '只需 2 步，就能开始读书。'),
+            h(
+              'ol',
+              { className: 'md-welcome-steps' },
+              h(
+                'li',
+                null,
+                h('div', { className: 'md-welcome-step-title' }, '第一步：准备好墨斗上创建的 Agent 密钥'),
+                h(
+                  'div',
+                  { className: 'md-welcome-step-desc' },
+                  '如果还没有，',
+                  h(
+                    'a',
+                    {
+                      className: 'md-link',
+                      href: 'https://xn--2osw41a.cn/#/dsh-plugin',
+                      target: '_blank',
+                      rel: 'noreferrer noopener'
+                    },
+                    '去创建'
+                  ),
+                  '。'
+                )
+              ),
+              h(
+                'li',
+                null,
+                h('div', { className: 'md-welcome-step-title' }, '第二步：点击右上角「设置」'),
+                h(
+                  'div',
+                  { className: 'md-welcome-step-desc' },
+                  '在「Agent 密钥」输入框里填入密钥；连接成功后，点击「保存并返回」。'
+                )
+              )
+            ),
+            h(
+              'button',
+              { className: 'md-btn md-btn-primary md-btn-wide', onClick: () => setEditing(true) },
+              '去设置'
+            )
+          )
+        }
+
         let stageView
-        if (!config || editing) {
+        if (editing) {
           stageView = h(SetupForm, {
             config: config,
             busy: busy,
@@ -2614,6 +2684,8 @@ window.__ModuleLoader__.load({
               if (config) refreshPrompts(config)
             }
           })
+        } else if (!config) {
+          stageView = renderWelcome()
         } else if (editState) {
           stageView = renderEditor()
         } else if (stage === 'reader' && chapter) {

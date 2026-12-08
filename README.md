@@ -2,9 +2,9 @@
 
 在 DeepSeek Harness 的右侧栏读墨斗的小说：AI 陪你读、按段落留评论，也可以让 DSH 的 Agent 精修章节，确认后保存回墨斗。
 
-- 当前版本：**0.0.1**
+- 当前版本：**0.0.2**
 - 需要：DeepSeek Harness 0.2 及以上、一个墨斗账号
-- 墨斗官网：<https://www.墨斗.cn>
+- 墨斗官网：<https://墨斗.cn>。墨斗是一款 AI 辅助写小说的工具，可以在写小说的全流程进行辅助，可永久免费使用，目前已有 2w+ 注册用户。
 - 问题反馈：[GitHub Issues](https://github.com/yotto-intel/modou_dsh_plugin/issues)
 
 ## 能做什么
@@ -40,36 +40,26 @@
 
 ## 安装
 
+在 DeepSeek Harness 的对话框里发送：
+
+```
+帮我安装https://github.com/yotto-intel/modou_dsh_plugin
+```
+
+DSH 会自己下载并安装；装完按提示重启，左侧栏底部就会出现「墨斗」。
+
 插件按 DSH 的 profile 安装：网页版（`web`）和桌面版（`desktop`）是两个 profile，需要各装一次。
 
-### 方式一：从 GitHub 安装（现在可用）
-
-1. 打开 <https://github.com/yotto-intel/modou_dsh_plugin>，点 **Code → Download ZIP**。
-2. 解压到一个固定目录（之后不要删，插件会从这个目录加载）。
-3. 打开 DSH 的「插件」页（在设置里），选「添加插件 / 从本地目录安装」，选择解压后的文件夹（里面要有 `package.json`）。
-4. 启用插件，重启 DSH。
-
-### 方式二：从插件市场安装（上架后可用）
-
-1. 在 DSH 对话框里粘贴并发送：
-
-   ```
-   dsh plugin --profile web add https://github.com/AwesomeHou/dsh-plugin-marketplace
-   ```
-
-   桌面版把 `web` 换成 `desktop`。
-
-2. 重启 DSH，打开「插件市场」，搜索「墨斗」并安装。
-3. 再重启一次 DSH。
+如果 DSH 不支持直接安装，可以打开 <https://github.com/yotto-intel/modou_dsh_plugin> 下载 ZIP，解压后在 DSH 的「插件」页选择「从本地目录安装」。
 
 ## 第一次使用
 
-1. 打开 <https://www.墨斗.cn/#/dsh-plugin>，登录后点「创建密钥」：
+1. 打开 <https://墨斗.cn/#/dsh-plugin>，登录后点「创建密钥」：
    - 只读：免费；
    - 读写：会员；
    - 密钥只显示一次，复制保存好。
 2. 打开 DSH 左侧栏底部的「墨斗」→「设置」。
-3. 连接地址一般已经填好（`https://www.墨斗.cn/api/mcp`），只需要粘贴密钥，点「保存」，再点「连接」。
+3. 连接地址一般已经填好（`https://xn--2osw41a.cn/api/mcp`），只需要粘贴密钥，点「保存」，再点「连接」。
 4. 回到书架，选一本书开始读。
 
 ## 让作品出现在书架

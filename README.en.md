@@ -2,9 +2,9 @@
 
 Read MoDou novels in the DSH right sidebar: have an AI read along with you, leave paragraph comments, and ask the DSH agent to revise a chapter — then save it back to MoDou.
 
-- Version: **0.0.1**
+- Version: **0.0.2**
 - Requires: DeepSeek Harness 0.2+ and a MoDou account
-- MoDou: <https://www.墨斗.cn>
+- MoDou: <https://墨斗.cn> — an AI-assisted novel-writing tool that helps across the whole writing workflow. Free to use, with 20,000+ registered users.
 - Issues: <https://github.com/yotto-intel/modou_dsh_plugin/issues>
 
 ## Features
@@ -39,36 +39,26 @@ Read MoDou novels in the DSH right sidebar: have an AI read along with you, leav
 
 ## Install
 
+Send this in the DeepSeek Harness chat:
+
+```
+帮我安装https://github.com/yotto-intel/modou_dsh_plugin
+```
+
+DSH downloads and installs it; restart when prompted and **墨斗** appears at the bottom of the left sidebar.
+
 Plugins are installed per DSH profile: the web build and the desktop app are separate profiles, so install once in each.
 
-### From GitHub (available now)
-
-1. Open <https://github.com/yotto-intel/modou_dsh_plugin> and choose **Code → Download ZIP**.
-2. Extract it to a permanent folder — the plugin loads from this folder later.
-3. Open DSH's **Plugins** page (under Settings), choose **Add plugin / Install from local folder**, and select the extracted folder (the one containing `package.json`).
-4. Enable the plugin and restart DSH.
-
-### From the plugin marketplace (after listing)
-
-1. Paste this into the DSH chat and send:
-
-   ```
-   dsh plugin --profile web add https://github.com/AwesomeHou/dsh-plugin-marketplace
-   ```
-
-   Use `desktop` instead of `web` for the desktop app.
-
-2. Restart DSH, open the marketplace, search for **墨斗** and install it.
-3. Restart DSH again.
+If your DSH does not support direct installation, download the ZIP from <https://github.com/yotto-intel/modou_dsh_plugin> and use **Plugins → Install from local folder**.
 
 ## First run
 
-1. Open <https://www.墨斗.cn/#/dsh-plugin>, sign in and click **创建密钥**:
+1. Open <https://墨斗.cn/#/dsh-plugin>, sign in and click **创建密钥**:
    - read-only: free;
    - read-write: membership;
    - the key is shown once — copy it.
 2. In DSH, click **墨斗** at the bottom of the left sidebar, then **设置**.
-3. The endpoint is usually pre-filled (`https://www.墨斗.cn/api/mcp`). Paste the key, click **保存**, then **连接**.
+3. The endpoint is usually pre-filled (`https://xn--2osw41a.cn/api/mcp`). Paste the key, click **保存**, then **连接**.
 4. Go back to the shelf and open a novel.
 
 ## Making a novel visible

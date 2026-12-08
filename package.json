@@ -1,6 +1,6 @@
 {
   "name": "@local/modou-panel",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "type": "module",
   "description": "墨斗面板：在 DeepSeek Harness 右侧栏读墨斗小说、AI 陪读、段落评论，并让 Agent 精修章节。",
